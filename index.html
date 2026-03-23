@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 Angels Movie Room 🌟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="lock" style="display:flex; align-items:center; justify-content:center; min-height:100vh; background:linear-gradient(160deg,#f0eeff,#fce4f3)">
+  <div style="background:white; border-radius:20px; padding:40px 32px; text-align:center; box-shadow:0 4px 24px rgba(99,60,180,0.15); border:2px solid #ede9fe; width:300px">
+    <p style="font-family:'Caveat',cursive; font-size:1.8rem; color:#0d1b4b; margin-bottom:4px">🔒 Angels Movie Room</p>
+    <p style="font-size:0.8rem; color:#a78bca; margin-bottom:24px">パスワードを入力してください</p>
+    <input id="pw" type="password" placeholder="password"
+      style="width:100%; padding:10px 14px; border:2px solid #ede9fe; border-radius:10px; font-size:1rem; outline:none; text-align:center" />
+    <p id="err" style="color:#e879f9; font-size:0.78rem; margin-top:8px; min-height:1em"></p>
+    <button onclick="check()"
+      style="margin-top:8px; width:100%; padding:10px; background:linear-gradient(90deg,#c084fc,#e879f9); color:white; border:none; border-radius:10px; font-size:1rem; cursor:pointer">入る 🌟</button>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+
+<header>
+  <h1><span class="emoji">🎬</span> Angels Movie Room <span class="emoji">🌟</span></h1>
+  <p>OriginalBelovedAngels &amp; JuniorChorAngels</p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© Angels OBA</footer>
+
+</div>
+
+<script>
+  const HASH = "c99dd3867a917975071825705a25a7212fca8783f8eef5bd8308388808f5616e";
+
+  function sha256(str) {
+    const buf = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", buf).then(b =>
+      Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,"0")).join("")
+    );
+  }
+
+  function check() {
+    const val = document.getElementById("pw").value;
+    sha256(val).then(h => {
+      if (h === HASH) {
+        sessionStorage.setItem("angels_auth", "1");
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("app").style.display = "block";
+      } else {
+        document.getElementById("err").textContent = "パスワードが違います";
+      }
+    });
+  }
+
+  document.getElementById("pw").addEventListener("keydown", e => {
+    if (e.key === "Enter") check();
+  });
+
+  if (sessionStorage.getItem("angels_auth") === "1") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("app").style.display = "block";
+  }
+</script>
+
+<script src="videos.js"></script>
+<script>
+  const grid = document.getElementById("grid");
+
+  videos.forEach((v, i) => {
+    const thumb = `https://img.youtube.com/vi/${v.id}/mqdefault.jpg`;
+    const url = `https://www.youtube.com/watch?v=${v.id}`;
+
+    grid.innerHTML += `
+      <a class="card" href="${url}" target="_blank" rel="noopener">
+        <div class="thumbnail">
+          <img src="${thumb}" alt="${v.title}" loading="lazy" />
+          <div class="play-icon">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          ${i === 0 ? '<span class="badge-new">✨ NEW ✨</span>' : ""}
+          <div class="card-title">🎬 ${v.title}</div>
+          ${v.date ? `<div class="card-date">🗓️ ${v.date}</div>` : ""}
+        </div>
+      </a>`;
+  });
+</script>
+
+</body>
+</html>
