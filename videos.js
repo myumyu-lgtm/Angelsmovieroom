@@ -1,4 +1,5 @@
 const videos = [
+  { id: "cIIcXt3vC6w", title: "2026.06.21 Sun. 40thアンダンテコンサート" },
   { id: "jPRsaeCIuvc", title: "2026.03.22 Sun. 伊都の国合唱祭" },
   { id: "aNcZEDY0S3M", title: "2026.02.08 Sun. 冬の音楽祭(ビデオ撮影してもらったぶん)" },
   { id: "yaGN_AMb1FI", title: "2026.02.08 Sun. 冬の音楽祭" },
