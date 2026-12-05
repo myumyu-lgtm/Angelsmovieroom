@@ -1,4 +1,9 @@
 const videos = [
+  { id: "rk4UZJniMSc", title: "2026.12.04 Sat. 41thアンダンテ" },
+  { id: "9s8KzWHjnXc", title: "2026.11.21 Sat. 芸術の祭典リハーサル②" },
+  { id: "KCgFGXSoshg", title: "2026.11.21 Sat. 芸術の祭典リハーサル①" },
+  { id: "s-8Eyta0Y28", title: "2026.10.31 Sat. ゆめふうせん" },
+  { id: "uoAWWuBjzcc", title: "2026.10.30 Fri. BanZoHalloweenLIVE" },
   { id: "cIIcXt3vC6w", title: "2026.06.21 Sun. 40thアンダンテコンサート" },
   { id: "jPRsaeCIuvc", title: "2026.03.22 Sun. 伊都の国合唱祭" },
   { id: "aNcZEDY0S3M", title: "2026.02.08 Sun. 冬の音楽祭(ビデオ撮影してもらったぶん)" },
