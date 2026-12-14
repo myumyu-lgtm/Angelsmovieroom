@@ -1,4 +1,7 @@
 const videos = [
+  { id: "ZLFWVjewong", title: "2026.12.13 Sun. クリスマスアドベント@大名ガーデンシティ" },
+  { id: "hJ2d0jR77W8", title: "2026.12.12 Sat. 糸島市吹奏楽団定期演奏会リハーサル②" },
+  { id: "ptYurYGibxs", title: "2026.12.12 Sat. 糸島市吹奏楽団定期演奏会リハーサル①" },
   { id: "rk4UZJniMSc", title: "2026.12.04 Sat. 41thアンダンテ" },
   { id: "9s8KzWHjnXc", title: "2026.11.21 Sat. 芸術の祭典リハーサル②" },
   { id: "KCgFGXSoshg", title: "2026.11.21 Sat. 芸術の祭典リハーサル①" },
